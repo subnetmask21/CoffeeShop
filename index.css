@@ -376,3 +376,11 @@ main {
         height: 260px;
     }
 }
+/*BUTTONS LAYOUTS*/
+.buttons{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/*MENU LAYOUT*/
