@@ -126,4 +126,4 @@ customerOrderForm.addEventListener('submit', (event) => {
 
   alert('Order form submitted! Connect an order-processing service to receive this order.');
 
-});
+}); 
