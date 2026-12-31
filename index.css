@@ -512,3 +512,11 @@ header {
   }
 
 }
+
+.closeForm {
+  align-self: flex-end;
+  background: transparent;
+  color: var(--primary);
+  font-size: 28px;
+  line-height: 1;
+}
