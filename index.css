@@ -1,24 +1,19 @@
-/* =========================
-   GOOGLE FONTS
-========================= */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 /* =========================
-   ROOT VARIABLES
+   ROOT
 ========================= */
+
 :root {
   --primary: #5c3826;
   --secondary: #a47754;
   --background: #f8f5f0;
-  --card: #ffffff;
+  --white: #ffffff;
   --text: #30251f;
   --muted: #82756b;
   --accent: #d9b995;
 }
 
-/* =========================
-   GLOBAL
-========================= */
 * {
   margin: 0;
   padding: 0;
@@ -36,34 +31,45 @@ body {
   line-height: 1.6;
 }
 
+body.modalOpen {
+  overflow: hidden;
+}
+
 img {
   display: block;
   max-width: 100%;
   object-fit: cover;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
 }
 
 button {
-  font-family: inherit;
   cursor: pointer;
-  border: none;
 }
+
+a {
+  text-decoration: none;
+}
+
 
 /* =========================
    HEADER
 ========================= */
+
 header {
-  width: 100%;
-  background: var(--card);
-  padding: 15px 8%;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+
+  background: var(--white);
+  padding: 15px 8%;
+
+  box-shadow: 0 2px 15px rgba(0,0,0,.05);
 }
 
 #nameLogoContainer {
@@ -93,41 +99,45 @@ header {
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 35px;
+  gap: 30px;
 }
 
 .navLinks a {
   font-size: 14px;
   font-weight: 600;
   color: var(--muted);
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .navLinks a:hover {
   color: var(--secondary);
 }
 
+
 /* =========================
-   HERO / ABOUT SECTION
+   HERO SECTION
 ========================= */
+
 .about {
   min-height: 85vh;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: 70px 10%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 50px;
 }
 
-.leftSide {
+.leftSide,
+.rightSide {
   flex: 1;
 }
 
 .mainName h1 {
   font-family: 'Playfair Display', serif;
   font-size: clamp(45px, 6vw, 75px);
-  color: var(--primary);
   line-height: 1.15;
+  color: var(--primary);
 }
 
 .slogan {
@@ -137,7 +147,6 @@ header {
 .slogan p {
   color: var(--muted);
   font-size: 18px;
-  letter-spacing: 1px;
 }
 
 .buttons {
@@ -149,41 +158,30 @@ header {
 .buttons button {
   padding: 13px 30px;
   border-radius: 30px;
-  font-size: 14px;
   font-weight: 600;
-  transition: 0.3s;
+  transition: .3s;
 }
 
-.orderBtn button {
+#openOrder {
   background: var(--primary);
   color: white;
 }
 
-.orderBtn button:hover {
+#openContact {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.buttons button:hover {
   background: var(--secondary);
+  color: white;
   transform: translateY(-3px);
 }
 
-.contact button {
-  background: transparent;
-  color: var(--primary);
-  border: 1px solid var(--primary);
-}
-
-.contact button:hover {
-  background: var(--primary);
-  color: white;
-}
-
-.rightSide {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-
 .mainPhoto {
-  width: 100%;
   max-width: 480px;
+  margin: auto;
 }
 
 .mainPhoto img {
@@ -193,68 +191,62 @@ header {
   box-shadow: 15px 15px 0 var(--accent);
 }
 
+
 /* =========================
    MENU SECTION
 ========================= */
+
 .menu {
   padding: 90px 8%;
+
+  background: #eee6dc;
+
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 25px;
-  background: #eee6dc;
 }
 
-.menu > div {
-  background: var(--card);
+.menuCard {
+  background: white;
   border-radius: 18px;
   overflow: hidden;
-  transition: 0.3s;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+
+  box-shadow: 0 5px 20px rgba(0,0,0,.04);
+  transition: .3s;
 }
 
-.menu > div:hover {
+.menuCard:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.10);
+  box-shadow: 0 12px 25px rgba(0,0,0,.1);
 }
 
-/* Menu images */
-.matchaPic img,
-.capcinoPic img,
-.americanoImg img,
-.chocoImg img {
+.menuImage img {
   width: 100%;
   height: 220px;
-  object-fit: cover;
 }
 
-/* Menu details */
-.matchaDetails,
-.capucinoDetails,
-.americanoDetails,
-.chocoDetails {
+.menuDetails {
   padding: 22px;
   text-align: center;
 }
 
-.menuTitle h1 {
+.menuDetails h2 {
   font-family: 'Playfair Display', serif;
   font-size: 19px;
   color: var(--primary);
-  letter-spacing: 1px;
 }
 
-.menuPrice {
+.menuDetails p {
   margin-top: 10px;
-}
-
-.menuPrice h2 {
-  font-size: 17px;
+  font-weight: 600;
   color: var(--secondary);
 }
 
+
 /* =========================
-   LOCATION SECTION
+   LOCATION
 ========================= */
+
 .location {
   padding: 90px 20px;
   text-align: center;
@@ -262,141 +254,230 @@ header {
 
 .locTitle {
   font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  font-weight: 600;
+  font-size: 32px;
   color: var(--primary);
-  margin-bottom: 25px;
+}
+
+.location p {
+  margin: 10px 0 25px;
+  color: var(--muted);
 }
 
 .locationHolder a {
   display: inline-block;
+  padding: 13px 30px;
+
   background: var(--primary);
   color: white;
-  padding: 13px 30px;
+
   border-radius: 30px;
-  font-size: 14px;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .locationHolder a:hover {
   background: var(--secondary);
-  transform: translateY(-3px);
 }
+
 
 /* =========================
    CONTACTS SECTION
 ========================= */
+
 .contacts {
-  background: var(--primary);
   padding: 45px 20px;
   text-align: center;
+  background: var(--primary);
 }
 
-.contactContainer h1 {
+.contactContainer h2 {
   font-family: 'Playfair Display', serif;
-  font-size: 30px;
   color: white;
+  font-size: 30px;
 }
+
+.contactContainer p {
+  color: var(--accent);
+  margin-top: 8px;
+}
+
+
+/* =================================
+   MODAL BASE
+================================= */
+
+/*
+  IMPORTANT:
+  Both forms are hidden by default.
+  JavaScript adds the .active class
+  to show the selected form.
+*/
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+
+  display: none;
+
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, .65);
+  backdrop-filter: blur(5px);
+
+  overflow-y: auto;
+}
+
+/* Only active modal is displayed */
+
+.modal.active {
+  display: flex;
+}
+
 
 /* =========================
-   CONTACT FORM
+   MODAL CONTENT
 ========================= */
-.contactForm {
-  padding: 70px 10%;
-  background: var(--background);
+
+.modalContent {
+  position: relative;
+
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  padding: 35px;
+
+  background: white;
+  border-radius: 20px;
+
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+
+  animation: showModal .3s ease;
 }
 
-.contactDetails {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 50px;
-  max-width: 1000px;
-  margin: auto;
+@keyframes showModal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.contactNo h1 {
-  font-size: 16px;
-  font-weight: 500;
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.closeForm {
+  display: block;
+  margin-left: auto;
+
+  background: transparent;
   color: var(--primary);
-  margin-bottom: 15px;
+
+  font-size: 30px;
+  line-height: 1;
+
+  transition: .3s;
 }
 
-.email form {
+.closeForm:hover {
+  color: var(--secondary);
+  transform: rotate(90deg);
+}
+
+
+/* =========================
+   MODAL HEADING
+========================= */
+
+.modalHeading {
+  margin-bottom: 25px;
+}
+
+.modalHeading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+.modalHeading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* =========================
+   CONTACT DETAILS
+========================= */
+
+.contactNo {
+  margin-bottom: 20px;
+}
+
+.contactNo p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+
+/* =========================
+   FORMS
+========================= */
+
+.modalContent form {
   display: flex;
   flex-direction: column;
   gap: 15px;
 }
 
-.email input,
-.email textarea,
-.orderForm input,
-.orderForm select {
+.modalContent input,
+.modalContent textarea,
+.modalContent select {
   width: 100%;
-  padding: 15px;
+  padding: 14px;
+
   border: 1px solid #e1d6ca;
   border-radius: 10px;
+
   background: white;
-  font-family: inherit;
+
   font-size: 14px;
   outline: none;
-  transition: 0.3s;
+
+  transition: .3s;
 }
 
-.email input:focus,
-.email textarea:focus,
-.orderForm input:focus,
-.orderForm select:focus {
+.modalContent input:focus,
+.modalContent textarea:focus,
+.modalContent select:focus {
   border-color: var(--secondary);
-  box-shadow: 0 0 0 3px rgba(164,119,84,0.12);
+  box-shadow: 0 0 0 3px rgba(164,119,84,.12);
 }
 
-.email textarea {
+.modalContent textarea {
   resize: vertical;
 }
 
-#submitDetails {
-  padding: 14px;
-  background: var(--primary);
-  color: white;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
-#submitDetails::after {
-  content: "Send Message";
-}
-
-#submitDetails:hover {
-  background: var(--secondary);
-}
 
 /* =========================
-   ORDER FORM
+   ORDER DROPDOWN
 ========================= */
-.orderForm {
-  padding: 70px 20px;
-  background: #eee6dc;
-}
-
-.orderForm form {
-  max-width: 450px;
-  margin: auto;
-  padding: 35px;
-  background: white;
-  border-radius: 18px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 
 .orderDropDown {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .orderDropDown label {
@@ -405,32 +486,41 @@ header {
   color: var(--primary);
 }
 
-.submitOrder button {
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
+
+.submitButton {
   width: 100%;
   padding: 14px;
+
+  border: none;
   border-radius: 10px;
+
   background: var(--primary);
   color: white;
-  font-size: 15px;
+
+  font-size: 14px;
   font-weight: 600;
-  transition: 0.3s;
+
+  transition: .3s;
 }
 
-.submitOrder button:hover {
+.submitButton:hover {
   background: var(--secondary);
+  transform: translateY(-2px);
 }
+
 
 /* =========================
    RESPONSIVE DESIGN
 ========================= */
+
 @media (max-width: 900px) {
 
   .menu {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .about {
-    padding: 60px 6%;
   }
 
 }
@@ -447,10 +537,9 @@ header {
   }
 
   .navLinks {
-    width: 100%;
     justify-content: center;
-    gap: 18px;
     flex-wrap: wrap;
+    gap: 18px;
   }
 
   .navLinks a {
@@ -468,10 +557,6 @@ header {
     font-size: 45px;
   }
 
-  .slogan p {
-    font-size: 15px;
-  }
-
   .buttons {
     justify-content: center;
   }
@@ -481,42 +566,20 @@ header {
   }
 
   .menu {
-    padding: 55px 6%;
     grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .menuTitle h1 {
-    font-size: 20px;
+    padding: 55px 6%;
   }
 
   .locTitle {
+    font-size: 25px;
+  }
+
+  .contactContainer h2 {
     font-size: 23px;
   }
 
-  .contactContainer h1 {
-    font-size: 23px;
-  }
-
-  .contactDetails {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .contactNo h1 {
-    font-size: 14px;
-  }
-
-  .orderForm form {
+  .modalContent {
     padding: 25px;
   }
 
-}
-
-.closeForm {
-  align-self: flex-end;
-  background: transparent;
-  color: var(--primary);
-  font-size: 28px;
-  line-height: 1;
 }

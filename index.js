@@ -1,27 +1,129 @@
-const orderForm = document.querySelector('.orderForm');
-const contactForm = document.querySelector('.contactForm');
+// =================================
+// SELECT HTML ELEMENTS
+// =================================
 
-const orderBtn = document.querySelector('#orderBtn');
-const contactBtn = document.querySelector('.contact button');
+const orderModal = document.getElementById('orderModal');
+const contactModal = document.getElementById('contactModal');
 
-// Open forms
-orderBtn.addEventListener('click', () => {
-  orderForm.classList.add('active');
+const openOrderBtn = document.getElementById('openOrder');
+const openContactBtn = document.getElementById('openContact');
+
+const closeButtons = document.querySelectorAll('.closeForm');
+
+
+// =================================
+// OPEN ORDER FORM
+// =================================
+
+openOrderBtn.addEventListener('click', () => {
+
+  orderModal.classList.add('active');
+
+  document.body.classList.add('modalOpen');
+
 });
 
-contactBtn.addEventListener('click', () => {
-  contactForm.classList.add('active');
+
+// =================================
+// OPEN CONTACT FORM
+// =================================
+
+openContactBtn.addEventListener('click', () => {
+
+  contactModal.classList.add('active');
+
+  document.body.classList.add('modalOpen');
+
 });
 
-// Close when clicking outside the form content
-orderForm.addEventListener('click', (e) => {
-  if (e.target === orderForm) {
-    orderForm.classList.remove('active');
+
+// =================================
+// CLOSE BUTTONS
+// =================================
+
+closeButtons.forEach((button) => {
+
+  button.addEventListener('click', () => {
+
+    const modal = button.closest('.modal');
+
+    modal.classList.remove('active');
+
+    document.body.classList.remove('modalOpen');
+
+  });
+
+});
+
+
+// =================================
+// CLOSE WHEN CLICKING OUTSIDE
+// =================================
+
+const modals = document.querySelectorAll('.modal');
+
+modals.forEach((modal) => {
+
+  modal.addEventListener('click', (event) => {
+
+    if (event.target === modal) {
+
+      modal.classList.remove('active');
+
+      document.body.classList.remove('modalOpen');
+
+    }
+
+  });
+
+});
+
+
+// =================================
+// CLOSE USING ESCAPE KEY
+// =================================
+
+document.addEventListener('keydown', (event) => {
+
+  if (event.key === 'Escape') {
+
+    modals.forEach((modal) => {
+      modal.classList.remove('active');
+    });
+
+    document.body.classList.remove('modalOpen');
+
   }
+
 });
 
-contactForm.addEventListener('click', (e) => {
-  if (e.target === contactForm) {
-    contactForm.classList.remove('active');
-  }
+
+// =================================
+// FORM SUBMISSION PLACEHOLDERS
+// =================================
+
+// These handlers only demonstrate form validation.
+// Actual email/order processing still needs a backend
+// or an email service.
+
+const messageForm = document.getElementById('messageForm');
+
+const customerOrderForm = document.getElementById('customerOrderForm');
+
+
+messageForm.addEventListener('submit', (event) => {
+
+  event.preventDefault();
+
+  alert('Contact form submitted! Connect an email service to send this message.');
+
+});
+
+
+customerOrderForm.addEventListener('submit', (event) => {
+
+  event.preventDefault();
+
+  alert('Order form submitted! Connect an order-processing service to receive this order.');
+
 });
