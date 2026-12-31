@@ -1,526 +1,514 @@
+/* =========================
+   GOOGLE FONTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-/* =================================
-   THE COZY CUP
-   Modern Minimalist Coffee Shop
-================================= */
+/* =========================
+   ROOT VARIABLES
+========================= */
+:root {
+  --primary: #5c3826;
+  --secondary: #a47754;
+  --background: #f8f5f0;
+  --card: #ffffff;
+  --text: #30251f;
+  --muted: #82756b;
+  --accent: #d9b995;
+}
 
-/* GLOBAL RESET */
-
+/* =========================
+   GLOBAL
+========================= */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
-    background: #F7F3EB;
-    color: #3C3028;
-    line-height: 1.6;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 img {
-    max-width: 100%;
+  display: block;
+  max-width: 100%;
+  object-fit: cover;
 }
 
-/* =================================
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+/* =========================
    HEADER
-================================= */
-
+========================= */
 header {
-    width: 100%;
-    background: rgba(247, 243, 235, 0.96);
-    padding: 18px 8%;
-    border-bottom: 1px solid #E7DED0;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+  width: 100%;
+  background: var(--card);
+  padding: 15px 8%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
 }
 
 #nameLogoContainer {
-    max-width: 1300px;
-    margin: auto;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .nameLogo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 #headerName h1 {
-    font-family: Georgia, serif;
-    font-size: 27px;
-    font-weight: 600;
-    letter-spacing: -1px;
-}
-
-#headerLogo {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: #E7DED0;
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: var(--primary);
 }
 
 #headerLogo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
 }
 
-/* NAVIGATION */
-
 .navLinks {
-    display: flex;
-    align-items: center;
-    gap: 35px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
 }
 
 .navLinks a {
-    text-decoration: none;
-    color: #66584D;
-    font-size: 14px;
-    font-weight: 500;
-    position: relative;
-    transition: color 0.3s ease;
-}
-
-.navLinks a::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background: #A68B72;
-    transition: width 0.3s ease;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: 0.3s;
 }
 
 .navLinks a:hover {
-    color: #A68B72;
+  color: var(--secondary);
 }
 
-.navLinks a:hover::after {
-    width: 100%;
-}
-
-/* =================================
-   MAIN
-================================= */
-
-main {
-    width: 100%;
-}
-
-/* =================================
+/* =========================
    HERO / ABOUT SECTION
-================================= */
-
+========================= */
 .about {
-    max-width: 1500px;
-    min-height: 650px;
-    margin: auto;
-    padding: 85px 10%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 70px;
+  min-height: 85vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 10%;
+  gap: 50px;
 }
 
 .leftSide {
-    flex: 1;
-    min-width: 0;
+  flex: 1;
 }
 
 .mainName h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(45px, 5vw, 75px);
-    font-weight: 500;
-    letter-spacing: -3px;
-    line-height: 1.1;
-    color: #3C3028;
-    margin-bottom: 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(45px, 6vw, 75px);
+  color: var(--primary);
+  line-height: 1.15;
+}
+
+.slogan {
+  margin-top: 15px;
 }
 
 .slogan p {
-    font-size: 18px;
-    color: #76685C;
-    margin-bottom: 35px;
+  color: var(--muted);
+  font-size: 18px;
+  letter-spacing: 1px;
 }
 
-/* HERO BUTTONS */
-
 .buttons {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
 }
 
 .buttons button {
-    padding: 13px 30px;
-    border-radius: 30px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s ease;
+  padding: 13px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .orderBtn button {
-    background: #5B4435;
-    color: #F7F3EB;
-    border: 1px solid #5B4435;
+  background: var(--primary);
+  color: white;
 }
 
 .orderBtn button:hover {
-    background: #3C3028;
-    transform: translateY(-3px);
+  background: var(--secondary);
+  transform: translateY(-3px);
 }
 
 .contact button {
-    background: transparent;
-    color: #5B4435;
-    border: 1px solid #5B4435;
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
 }
 
 .contact button:hover {
-    background: #E7DED0;
-    transform: translateY(-3px);
+  background: var(--primary);
+  color: white;
 }
 
-/* HERO IMAGE */
-
 .rightSide {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  flex: 1;
+  display: flex;
+  justify-content: center;
 }
 
 .mainPhoto {
-    width: 100%;
-    height: 460px;
-    overflow: hidden;
-    border-radius: 20px;
-    background: #E7DED0;
-
-    box-shadow: 0 15px 35px rgba(60, 48, 40, 0.12);
-
-    transition: transform 0.4s ease,
-                box-shadow 0.4s ease;
+  width: 100%;
+  max-width: 480px;
 }
 
 .mainPhoto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-
-    transition: transform 0.7s ease;
+  width: 100%;
+  height: 450px;
+  border-radius: 25px;
+  box-shadow: 15px 15px 0 var(--accent);
 }
 
-.mainPhoto:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 22px 45px rgba(60, 48, 40, 0.18);
-}
-
-.mainPhoto:hover img {
-    transform: scale(1.06);
-}
-
-/* =================================
+/* =========================
    MENU SECTION
-================================= */
-
+========================= */
 .menu {
-    background: #EFE8DC;
-    padding: 100px 10%;
-
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-
-    max-width: 1500px;
-    margin: auto;
+  padding: 90px 8%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  background: #eee6dc;
 }
 
-/* MENU CARDS */
-
-.matcha,
-.capucino,
-.americano,
-.chocolate {
-    background: #F7F3EB;
-    border-radius: 18px;
-    overflow: hidden;
-
-    display: flex;
-    flex-direction: column;
-
-    box-shadow: 0 8px 25px rgba(60, 48, 40, 0.07);
-
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+.menu > div {
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.04);
 }
 
-.matcha:hover,
-.capucino:hover,
-.americano:hover,
-.chocolate:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 30px rgba(60, 48, 40, 0.13);
+.menu > div:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.10);
 }
 
-/* MENU IMAGES */
-
-.matchaPic,
-.capcinoPic,
-.americanoImg,
-.chocoImg {
-    width: 100%;
-    height: 260px;
-    overflow: hidden;
-    background: #E7DED0;
-}
-
+/* Menu images */
 .matchaPic img,
 .capcinoPic img,
 .americanoImg img,
 .chocoImg img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-
-    transition: transform 0.5s ease;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
 }
 
-.matcha:hover img,
-.capucino:hover img,
-.americano:hover img,
-.chocolate:hover img {
-    transform: scale(1.05);
-}
-
-/* MENU DETAILS */
-
+/* Menu details */
 .matchaDetails,
 .capucinoDetails,
 .americanoDetails,
 .chocoDetails {
-    padding: 25px;
+  padding: 22px;
+  text-align: center;
 }
 
 .menuTitle h1 {
-    font-family: Georgia, serif;
-    font-size: 23px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: #3C3028;
-    margin-bottom: 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: var(--primary);
+  letter-spacing: 1px;
+}
+
+.menuPrice {
+  margin-top: 10px;
 }
 
 .menuPrice h2 {
-    font-size: 17px;
-    font-weight: 500;
-    color: #98785F;
+  font-size: 17px;
+  color: var(--secondary);
 }
 
-/* =================================
+/* =========================
    LOCATION SECTION
-================================= */
-
+========================= */
 .location {
-    min-height: 300px;
-    padding: 100px 10%;
-    text-align: center;
-    background: #F7F3EB;
+  padding: 90px 20px;
+  text-align: center;
 }
 
-.location h2 {
-    font-family: Georgia, serif;
-    font-size: 42px;
-    font-weight: 500;
-    margin-bottom: 25px;
+.locTitle {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 25px;
 }
 
-/* =================================
-   CONTACT SECTION
-================================= */
+.locationHolder a {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 13px 30px;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: 0.3s;
+}
 
+.locationHolder a:hover {
+  background: var(--secondary);
+  transform: translateY(-3px);
+}
+
+/* =========================
+   CONTACTS SECTION
+========================= */
 .contacts {
-    min-height: 250px;
-    padding: 80px 10%;
-    text-align: center;
-
-    background: #3C3028;
-    color: #F7F3EB;
+  background: var(--primary);
+  padding: 45px 20px;
+  text-align: center;
 }
 
-.contacts h2 {
-    font-family: Georgia, serif;
-    font-size: 38px;
-    font-weight: 500;
-    margin-bottom: 20px;
+.contactContainer h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: white;
 }
 
-.contacts p {
-    color: #D4C7B8;
+/* =========================
+   CONTACT FORM
+========================= */
+.contactForm {
+  padding: 70px 10%;
+  background: var(--background);
 }
 
-/* =================================
-   TABLET RESPONSIVENESS
-================================= */
+.contactDetails {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  max-width: 1000px;
+  margin: auto;
+}
 
+.contactNo h1 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+.email form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.email input,
+.email textarea,
+.orderForm input,
+.orderForm select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e1d6ca;
+  border-radius: 10px;
+  background: white;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.email input:focus,
+.email textarea:focus,
+.orderForm input:focus,
+.orderForm select:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(164,119,84,0.12);
+}
+
+.email textarea {
+  resize: vertical;
+}
+
+#submitDetails {
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+#submitDetails::after {
+  content: "Send Message";
+}
+
+#submitDetails:hover {
+  background: var(--secondary);
+}
+
+/* =========================
+   ORDER FORM
+========================= */
+.orderForm {
+  padding: 70px 20px;
+  background: #eee6dc;
+}
+
+.orderForm form {
+  max-width: 450px;
+  margin: auto;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.orderDropDown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.orderDropDown label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.submitOrder button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.submitOrder button:hover {
+  background: var(--secondary);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
 @media (max-width: 900px) {
 
-    .about {
-        gap: 35px;
-        padding: 70px 7%;
-    }
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    .mainPhoto {
-        height: 350px;
-    }
+  .about {
+    padding: 60px 6%;
+  }
 
-    .menu {
-        padding: 70px 7%;
-        gap: 20px;
-    }
-
-    .matchaPic,
-    .capcinoPic,
-    .americanoImg,
-    .chocoImg {
-        height: 220px;
-    }
 }
 
-/* =================================
-   MOBILE RESPONSIVENESS
-================================= */
+@media (max-width: 600px) {
 
-@media (max-width: 768px) {
+  header {
+    padding: 15px 5%;
+  }
 
-    header {
-        padding: 18px 5%;
-    }
+  #nameLogoContainer {
+    flex-direction: column;
+    gap: 15px;
+  }
 
-    #nameLogoContainer {
-        flex-direction: column;
-        gap: 18px;
-    }
+  .navLinks {
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
 
-    #headerName h1 {
-        font-size: 24px;
-    }
+  .navLinks a {
+    font-size: 12px;
+  }
 
-    #headerLogo {
-        width: 40px;
-        height: 40px;
-    }
+  .about {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 7%;
+    gap: 40px;
+  }
 
-    .navLinks {
-        gap: 20px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+  .mainName h1 {
+    font-size: 45px;
+  }
 
-    .navLinks a {
-        font-size: 13px;
-    }
+  .slogan p {
+    font-size: 15px;
+  }
 
-    .about {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 60px 7%;
-        gap: 35px;
-        min-height: auto;
-    }
+  .buttons {
+    justify-content: center;
+  }
 
-    .leftSide,
-    .rightSide {
-        width: 100%;
-        flex: none;
-    }
+  .mainPhoto img {
+    height: 300px;
+  }
 
-    .mainName h1 {
-        font-size: 48px;
-    }
+  .menu {
+    padding: 55px 6%;
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
 
-    .slogan p {
-        font-size: 16px;
-    }
+  .menuTitle h1 {
+    font-size: 20px;
+  }
 
-    .mainPhoto {
-        height: 350px;
-    }
+  .locTitle {
+    font-size: 23px;
+  }
 
-    .menu {
-        grid-template-columns: 1fr;
-        padding: 70px 7%;
-    }
+  .contactContainer h1 {
+    font-size: 23px;
+  }
 
-    .matchaPic,
-    .capcinoPic,
-    .americanoImg,
-    .chocoImg {
-        height: 260px;
-    }
+  .contactDetails {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
 
-    .location,
-    .contacts {
-        padding: 70px 7%;
-    }
+  .contactNo h1 {
+    font-size: 14px;
+  }
 
-    .location h2,
-    .contacts h2 {
-        font-size: 34px;
-    }
-}
+  .orderForm form {
+    padding: 25px;
+  }
 
-/* SMALL PHONES */
-
-@media (max-width: 400px) {
-
-    .navLinks {
-        gap: 14px;
-    }
-
-    .navLinks a {
-        font-size: 12px;
-    }
-
-    .mainName h1 {
-        font-size: 40px;
-    }
-
-    .mainPhoto {
-        height: 260px;
-    }
-
-    .buttons button {
-        padding: 12px 23px;
-    }
-
-    .matchaPic,
-    .capcinoPic,
-    .americanoImg,
-    .chocoImg {
-        height: 210px;
-    }
 }

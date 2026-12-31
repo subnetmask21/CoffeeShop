@@ -59,8 +59,7 @@
         </div>
       </div>
     </div>
-    <div class='menu' id="menu
-    ">
+    <div class='menu' id="menu">
       <!--menu side-->
 
       <!--Matcha-->
@@ -100,7 +99,6 @@
       <div class="americano">
         <div class="americanoImg">
           <img src="./americano.jpg" alt="americano drink image">
-
         </div>
         <div class="americanoDetails">
           <div class="menuTitle">
@@ -115,7 +113,7 @@
       <!--Chocolate-->
       <div class="chocolate">
         <div class="chocoImg">
-          <!--will add a choco drink image here-->
+          <img src="./choco.jpg" alt="image of a chocolate drink">
         </div>
         <div class="chocoDetails">
           <div class="menuTitle">
@@ -142,6 +140,51 @@
       </div>
     </div>
   </main>
+  <!--Contact Form-->
+  <div class="contactForm">
+    <div class="contactDetails">
+      <div class="contactNo">
+        <h1>Landline: BUSINESS LANDLINE NO</h1>
+        <h1>Cellphone No: BUSINESS CELLPHONE NO</h1>
+      </div>
+      <div class="email">
+        <form id="mssgForm">
+          <input type="text" placeholder="Enter your name" required>
+          <input type="email" name="email" placeholder="Enter your Email" required>
+          <textarea name="message" placeholder="Enter your Message" rows="6" required></textarea>
+          <button id="submitDetails"></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!--Order Form-->
+  <div class="orderForm">
+    <form id="order">
+      <input type="text" placeholder="Enter your Name" required>
+      <input type="email" placeholder="Enter your Email" required>
+      <div class="orderDropDown">
+        <label>Choose your order here</label>
+
+        <select id="order" required>
+          <option value="" disable selected>
+            Select Order
+          </option>
+
+          <option value="matcha">Matcha</option>
+          <option value="capuccino">Capuccino</option>
+          <option value="americano">Americano</option>
+          <option value="chocolate">Chocolate</option>
+        </select>
+      </div>
+      <div class="submitOrder">
+        <button id="orderBtn">
+          Order
+        </button>
+      </div>
+
+    </form>
+  </div>
 </body>
 <script src="./index.js"></script>
 </html>
